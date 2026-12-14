@@ -209,6 +209,7 @@
 
     .item p {
       margin: 6px 0 0;
+      white-space: pre-line;
     }
 
     .form {
@@ -314,13 +315,6 @@
     @keyframes f {
       to {
         transform: translateY(110vh) rotate(40deg);
-      }
-    }
-  </style>
-  <style data-glasp-print="rule">
-    @media print {
-      [data-glasp-print="hide"] {
-        display: none !important
       }
     }
   </style>
@@ -661,6 +655,7 @@
 
         if (!sel) {
           return [
+            h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
             h('h1', 0, 'Our Memories'),
             h('p', 0, 'Pick a month ♥'),
             ...Array.from({ length: Math.max(1, last - startYear + 1) }, (_, i) => {
@@ -691,7 +686,7 @@
         const ents = S.memories.map((e, i) => [e, i]).filter(([e]) => e.month === sel);
 
         return [
-          h('button', { class: 'btn s o', onclick: () => { sel = ''; render(); } }, '← All months'),
+          h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
           h('h1', 0, new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })),
           edit && (() => {
             const cov = h('input', {
@@ -720,6 +715,7 @@
       },
 
       voice: () => [
+        h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
         h('h1', 0, 'My Voice'),
         h('p', 0, 'Songs and poems, just for you 🎶'),
         ...(S.voice.length
@@ -734,6 +730,7 @@
       ],
 
       reasons: () => [
+        h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
         h('h1', 0, 'Why I Love You'),
         ...S.reasons.map((r, i) => h('div', { class: 'item' }, '✓ ' + r, edit && del(S.reasons, i))),
         edit && (() => {
@@ -754,6 +751,7 @@
       ],
 
       more: () => [
+        h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
         h('h1', 0, 'Open When…'),
         h('p', 0, 'Little letters for every mood 💌'),
         ...S.more.map((m, i) => h('details', 0,
@@ -867,7 +865,7 @@
 
     function bar() {
       return h('div', { class: 'bar' },
-        !['home', 'menu'].includes(page) && h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
+        page === 'memories' && sel && h('button', { class: 'btn s o', onclick: () => { sel = ''; render(); scrollTo(0, 0); } }, '← All months'),
         started && h('button', {
           class: 'btn s o',
           onclick: () => {
@@ -895,20 +893,6 @@
 
     render();
   </script>
-
-  <a id="bottomBar"
-    style="position: fixed; bottom: -40px; left: 0px; z-index: 9999; transform: translateX(-50%); background-color: transparent; border-radius: 5px 5px 0px 0px; opacity: 0.3; padding: 5px; transition: 0.3s; cursor: pointer; max-height: 100px; max-width: 45px;"><img
-      src="chrome-extension://kobncfkmjelbefaoohoblamnbackjggk/icon/icon_32.png" style="width: 32px; height: 32px;"></a>
-  <div class="glasp-extension-toaster glasp-extension-toaster--glasp-extension" data-glasp-print="hide" dir="ltr"
-    style="text-align: start; display: block; width: 320px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 40px; right: 24px; z-index: 2147483647;">
-  </div>
-  <div class="glasp-extension-highlighter" data-glasp-print="hide" dir="ltr"
-    style="text-align: start; display: block; width: 0px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 0px; left: 0px; height: 0px; z-index: 2147483646; pointer-events: none;">
-  </div>
 </body>
-<div class="glasp-extension" data-glasp-print="hide" dir="ltr" id="glasp-web-summary-button"
-  style="text-align: start; display: block; width: unset; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; bottom: 16px; right: 16px; z-index: 9999;">
-  <div class="glasp-extension" style="font-family: inherit;"></div>
-</div>
 
 </html>
