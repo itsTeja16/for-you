@@ -180,6 +180,69 @@
       color: #fff;
     }
 
+    /* 7-Column Calendar Grid */
+    .cal {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .cal-hd {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--mut);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1.12;
+      border-radius: 12px;
+      border: 0;
+      background: var(--bg);
+      color: var(--mut);
+      font: 600 0.85rem Quicksand, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 2px;
+      cursor: default;
+      opacity: 0.65;
+      transition: transform 0.15s ease;
+    }
+
+    .cal-day.has {
+      opacity: 1;
+      background: var(--soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .cal-day.has:active {
+      transform: scale(0.95);
+    }
+
+    .cal-day.cv {
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      justify-content: flex-end;
+      text-shadow: 0 1px 4px #000d;
+    }
+
+    .cal-day small {
+      font-size: 0.65rem;
+      color: var(--pink);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .cal-day.cv small {
+      color: #fff;
+    }
+
     .item {
       background: var(--bg);
       border-radius: 16px;
@@ -318,13 +381,6 @@
       }
     }
   </style>
-  <style data-glasp-print="rule">
-    @media print {
-      [data-glasp-print="hide"] {
-        display: none !important
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -341,7 +397,7 @@
     "intro": "I made something special just for you, because you mean the world to me.",
     "startYear": 2022,
     "music": {
-      "home": "assets/audio/Snehithane instrumental cover.mp3",
+      "home": "",
       "memories": "",
       "voice": "",
       "reasons": "",
@@ -472,21 +528,13 @@
       {
         "id": 16,
         "month": "2024-03",
-        "title": "Mar 11th – Our First Official Date",
+        "title": "Mar 11th – Our First Official Date at Srashtea",
         "img": "assets/photos/2024-03-11.jpeg",
-        "text": "We didn't get a picture on the day itself, so this frame stands in for March 11th—our very first official date as a couple at Srashtea, where everything finally felt real, and a day I never want to forget.",
+        "text": "Not the actual picture from that day, yet I still wanted this memory saved here so I never forget March 11th—our very first official date as a couple at Srashtea, where everything finally felt real.",
         "audio": ""
       },
       {
         "id": 17,
-        "month": "2024-06",
-        "title": "Jun 21st – Four Months Later",
-        "img": "assets/photos/2024-06-21.jpeg",
-        "text": "Back at the exact spot where everything began, four months later—only this time, you were officially mine.",
-        "audio": ""
-      },
-      {
-        "id": 18,
         "month": "2024-03",
         "title": "Mar 11th – My First Letter & Your Thank-You Card",
         "img": "assets/photos/2024-03-11-1.jpeg",
@@ -494,11 +542,19 @@
         "audio": ""
       },
       {
-        "id": 19,
+        "id": 18,
         "month": "2024-03",
         "title": "Mar 19th – Our First Bus Ride & Arcade Bus Stop",
-        "img": "assets/photos/2024-03-19.png",
+        "img": "assets/photos/2024-03-19.jpeg",
         "text": "The very first time we travelled by bus together, heading all the way to Bangalore University just to buy textbooks—and lingering around the Arcade bus stop afterwards. Nothing fancy, just the two of us, yet easily the best day of my life up until that moment.",
+        "audio": ""
+      },
+      {
+        "id": 19,
+        "month": "2024-06",
+        "title": "Jun 21st – Four Months Later",
+        "img": "assets/photos/2024-06-21.jpeg",
+        "text": "Back at the exact spot where everything began, four months later—only this time, you were officially mine.",
         "audio": ""
       }
     ],
@@ -525,12 +581,20 @@
 
   <script>
     let S = JSON.parse(document.getElementById('data').textContent);
-    let page = 'home', edit = false, dirty = false, sel = '', cur = '', muted = false, started = false;
+    let page = 'home', edit = false, dirty = false, sel = '', selDay = 0, cur = '', muted = false, started = false;
     const au = new Audio();
     au.loop = true;
 
     const $ = (s, e = document) => e.querySelector(s);
     const pad = n => String(n).padStart(2, '0');
+
+    function getDay(e) {
+      if (e.day) return +e.day;
+      const m1 = (e.img || '').match(/\d{4}-\d{2}-(\d{2})/);
+      if (m1) return parseInt(m1[1], 10);
+      const m2 = (e.title || '').match(/\b(\d{1,2})(?:st|nd|rd|th)?\b/i);
+      return m2 ? parseInt(m2[1], 10) : 1;
+    }
 
     function h(t, a, ...k) {
       const e = document.createElement(t);
@@ -576,7 +640,7 @@
     });
 
     function go(p) {
-      if (p !== page) sel = '';
+      if (p !== page) { sel = ''; selDay = 0; }
       page = p;
       render();
       scrollTo(0, 0);
@@ -676,6 +740,7 @@
         const startYear = S.startYear || 2022;
         const last = Math.max(new Date().getFullYear(), ...S.memories.map(m => +m.month.slice(0, 4)));
 
+        // 1. Year & Month Grid
         if (!sel) {
           return [
             h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
@@ -693,7 +758,7 @@
                     return h('button', {
                       class: 'tile' + (c ? ' has' : '') + (cv ? ' cv' : ''),
                       style: cv ? `background-image:linear-gradient(#0000,#000a),url('${cv}')` : '',
-                      onclick: () => { sel = k; render(); scrollTo(0, 0); }
+                      onclick: () => { sel = k; selDay = 0; render(); scrollTo(0, 0); }
                     },
                       new Date(y, m, 1).toLocaleDateString(undefined, { month: 'short' }),
                       c ? h('small', 0, '♥ ' + c) : null
@@ -705,35 +770,78 @@
           ];
         }
 
-        const [y, m] = sel.split('-');
+        const [y, m] = sel.split('-').map(Number);
         const ents = S.memories.map((e, i) => [e, i]).filter(([e]) => e.month === sel);
+        const monthName = new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+        // 2. 7-Column Calendar View for Selected Month
+        if (!selDay) {
+          const firstWeekday = new Date(y, m - 1, 1).getDay();
+          const daysInMonth = new Date(y, m, 0).getDate();
+          const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+          return [
+            h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
+            h('h1', 0, monthName),
+            h('p', 0, ents.length ? 'Tap a highlighted date ♥' : 'Nothing saved for this month yet.'),
+            h('div', { class: 'cal' },
+              ...weekdays.map(w => h('div', { class: 'cal-hd' }, w)),
+              ...Array.from({ length: firstWeekday }, () => h('div', 0)),
+              ...Array.from({ length: daysInMonth }, (_, dIdx) => {
+                const d = dIdx + 1;
+                const dayEnts = ents.filter(([e]) => getDay(e) === d);
+                const c = dayEnts.length;
+                const cv = c ? (dayEnts.find(([e]) => e.img)?.[0].img || '') : '';
+                return h('button', {
+                  class: 'cal-day' + (c ? ' has' : '') + (cv ? ' cv' : ''),
+                  style: cv ? `background-image:linear-gradient(#0000,#000b),url('${cv}')` : '',
+                  onclick: () => {
+                    if (c || edit) {
+                      selDay = d;
+                      render();
+                      scrollTo(0, 0);
+                    }
+                  }
+                },
+                  String(d),
+                  c ? h('small', 0, c > 1 ? `♥ ${c}` : '♥') : null
+                );
+              })
+            ),
+            edit && (() => {
+              const cov = h('input', {
+                value: (S.covers || {})[sel] || '',
+                placeholder: 'Month cover path (e.g. assets/photos/cover.jpg)',
+                onchange: () => {
+                  S.covers = S.covers || {};
+                  if (cov.value.trim()) S.covers[sel] = cov.value.trim();
+                  else delete S.covers[sel];
+                  dirty = true;
+                  render();
+                }
+              });
+              return h('div', { class: 'form' }, h('b', 0, 'Month Cover Photo (optional)'), cov);
+            })(),
+            edit && memForm()
+          ];
+        }
+
+        // 3. Specific Day View
+        const dayEnts = ents.filter(([e]) => getDay(e) === selDay);
+        const fullDateLabel = new Date(y, m - 1, selDay).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 
         return [
           h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
-          h('h1', 0, new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })),
-          edit && (() => {
-            const cov = h('input', {
-              value: (S.covers || {})[sel] || '',
-              placeholder: 'Month cover path (e.g. assets/photos/cover.jpg)',
-              onchange: () => {
-                S.covers = S.covers || {};
-                if (cov.value.trim()) S.covers[sel] = cov.value.trim();
-                else delete S.covers[sel];
-                dirty = true;
-                render();
-              }
-            });
-            return h('div', { class: 'form' }, h('b', 0, 'Month Cover Photo (optional)'), cov);
-          })(),
-          ...ents.map(([e, i]) => h('div', { class: 'item' },
+          h('h1', 0, fullDateLabel),
+          ...dayEnts.map(([e, i]) => h('div', { class: 'item' },
             e.img && h('img', { src: e.img, alt: e.title || 'Memory' }),
             e.title && h('small', 0, e.title),
             e.text && h('p', 0, e.text),
             e.audio && aud(e.audio),
             edit && del(S.memories, i)
           )),
-          !ents.length && h('p', 0, 'Nothing here yet.'),
-          edit && memForm()
+          !dayEnts.length && h('p', 0, 'Nothing on this date yet.'),
+          edit && memForm(selDay)
         ];
       },
 
@@ -806,8 +914,12 @@
       ]
     };
 
-    function memForm() {
-      const d = h('input', { placeholder: 'Day or title (e.g. 14th – Our first trip)' });
+    function memForm(defaultDay = 0) {
+      const d = h('input', {
+        placeholder: defaultDay
+          ? `Title (e.g. ${defaultDay}th – Our first trip)`
+          : 'Day & title (e.g. 14th – Our first trip)'
+      });
       const img = h('input', { placeholder: 'Photo path (e.g. assets/photos/trip.jpg)' });
       const t = h('textarea', { rows: 3, placeholder: 'Short description of the memory…' });
       const au2 = h('input', { placeholder: 'Audio path (optional, e.g. assets/audio/song.mp3)' });
@@ -824,14 +936,16 @@
             if (!img.value.trim() && !t.value.trim()) {
               return toast('Add a photo path or description first');
             }
-            S.memories.push({
+            const entry = {
               id: Date.now(),
               month: sel,
               title: d.value.trim(),
               img: img.value.trim(),
               text: t.value.trim(),
               audio: au2.value.trim()
-            });
+            };
+            if (defaultDay) entry.day = defaultDay;
+            S.memories.push(entry);
             dirty = true;
             render();
           }
@@ -887,8 +1001,19 @@
     }
 
     function bar() {
+      const monthLabel = sel
+        ? new Date(+sel.slice(0, 4), +sel.slice(5) - 1, 1).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
+        : '';
+
       return h('div', { class: 'bar' },
-        page === 'memories' && sel && h('button', { class: 'btn s o', onclick: () => { sel = ''; render(); scrollTo(0, 0); } }, '← All months'),
+        page === 'memories' && sel && selDay && h('button', {
+          class: 'btn s o',
+          onclick: () => { selDay = 0; render(); scrollTo(0, 0); }
+        }, `← Back to ${monthLabel}`),
+        page === 'memories' && sel && !selDay && h('button', {
+          class: 'btn s o',
+          onclick: () => { sel = ''; selDay = 0; render(); scrollTo(0, 0); }
+        }, '← All months'),
         started && h('button', {
           class: 'btn s o',
           onclick: () => {
@@ -916,21 +1041,6 @@
 
     render();
   </script>
-
-
-  <a id="bottomBar"
-    style="position: fixed; bottom: -40px; left: 0px; z-index: 9999; transform: translateX(-50%); background-color: transparent; border-radius: 5px 5px 0px 0px; opacity: 0.3; padding: 5px; transition: 0.3s; cursor: pointer; max-height: 100px; max-width: 45px;"><img
-      src="chrome-extension://kobncfkmjelbefaoohoblamnbackjggk/icon/icon_32.png" style="width: 32px; height: 32px;"></a>
-  <div class="glasp-extension-toaster glasp-extension-toaster--glasp-extension" data-glasp-print="hide" dir="ltr"
-    style="text-align: start; display: block; width: 320px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 40px; right: 24px; z-index: 2147483647;">
-  </div>
-  <div class="glasp-extension-highlighter" data-glasp-print="hide" dir="ltr"
-    style="text-align: start; display: block; width: 0px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 0px; left: 0px; height: 0px; z-index: 2147483646; pointer-events: none;">
-  </div>
 </body>
-<div class="glasp-extension" data-glasp-print="hide" dir="ltr" id="glasp-web-summary-button"
-  style="text-align: start; display: block; width: unset; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; bottom: 16px; right: 16px; z-index: 9999;">
-  <div class="glasp-extension" style="font-family: inherit;"></div>
-</div>
 
 </html>
