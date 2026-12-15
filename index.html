@@ -406,6 +406,22 @@
     "covers": {},
     "memories": [
       {
+        "id": 20,
+        "month": "2004-01",
+        "title": "Jan 16th – I Got Here First",
+        "img": "assets/photos/2004/01/2004-01-16.png",
+        "text": "The day I came into this world—getting a head start while you were still nowhere to be found. I had no idea back then that I'd have to wait so long just to finally meet you, or how completely worth every second of that wait you'd be.",
+        "audio": ""
+      },
+      {
+        "id": 21,
+        "month": "2004-07",
+        "title": "July 8th – 5:54 PM, You Finally Arrived",
+        "img": "assets/photos/2004/07/2004-07-08.jpeg",
+        "text": "After leaving me waiting all alone for almost six months, you finally made your grand entrance at 5:54 PM. Neither of us knew it yet, but the missing piece of my life had just arrived—and the world had just become a whole lot brighter.",
+        "audio": ""
+      },
+      {
         "id": 1,
         "month": "2022-11",
         "title": "Nov 1st – Frame One of Us",
@@ -738,7 +754,12 @@
 
       memories: () => {
         const startYear = S.startYear || 2022;
-        const last = Math.max(new Date().getFullYear(), ...S.memories.map(m => +m.month.slice(0, 4)));
+        const memYears = S.memories.map(m => +m.month.slice(0, 4));
+        const last = Math.max(new Date().getFullYear(), ...memYears);
+        const years = [...new Set([
+          ...memYears,
+          ...Array.from({ length: Math.max(1, last - startYear + 1) }, (_, i) => startYear + i)
+        ])].sort((a, b) => a - b);
 
         // 1. Year & Month Grid
         if (!sel) {
@@ -746,8 +767,7 @@
             h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
             h('h1', 0, 'Our Memories'),
             h('p', 0, 'Pick a month ♥'),
-            ...Array.from({ length: Math.max(1, last - startYear + 1) }, (_, i) => {
-              const y = startYear + i;
+            ...years.map(y => {
               return h('div', 0,
                 h('h2', 0, y),
                 h('div', { class: 'grid3' },
