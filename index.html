@@ -830,6 +830,19 @@
         const dayEnts = ents.filter(([e]) => getDay(e) === selDay);
         const fullDateLabel = new Date(y, m - 1, selDay).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 
+        // Build chronologically sorted list of all unique dates with memories
+        const allDates = Array.from(
+          new Map(
+            S.memories
+              .map(mem => ({ month: mem.month, day: getDay(mem) }))
+              .sort((a, b) => a.month.localeCompare(b.month) || a.day - b.day)
+              .map(d => [`${d.month}-${pad(d.day)}`, d])
+          ).values()
+        );
+        const curIdx = allDates.findIndex(d => d.month === sel && d.day === selDay);
+        const prevDate = curIdx > 0 ? allDates[curIdx - 1] : null;
+        const nextDate = curIdx >= 0 && curIdx < allDates.length - 1 ? allDates[curIdx + 1] : null;
+
         return [
           h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
           h('h1', 0, fullDateLabel),
@@ -841,6 +854,20 @@
             edit && del(S.memories, i)
           )),
           !dayEnts.length && h('p', 0, 'Nothing on this date yet.'),
+          (prevDate || nextDate) && h('div', { style: 'display:flex;justify-content:space-between;gap:8px;margin-top:14px;' },
+            prevDate
+              ? h('button', {
+                class: 'btn s o',
+                onclick: () => { sel = prevDate.month; selDay = prevDate.day; render(); scrollTo(0, 0); }
+              }, '← Previous')
+              : h('span', 0),
+            nextDate
+              ? h('button', {
+                class: 'btn s',
+                onclick: () => { sel = nextDate.month; selDay = nextDate.day; render(); scrollTo(0, 0); }
+              }, 'Next →')
+              : h('span', 0)
+          ),
           edit && memForm(selDay)
         ];
       },
