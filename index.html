@@ -180,6 +180,79 @@
       color: #fff;
     }
 
+    /* Search Bar */
+    .srch {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+
+    .srch input {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 99px;
+      border: 2px solid var(--soft);
+      background: var(--bg);
+      color: var(--ink);
+      font: 600 0.92rem Quicksand, sans-serif;
+      outline: none;
+    }
+
+    .srch input:focus {
+      border-color: var(--pink);
+    }
+
+    .srch-res {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .srch-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg);
+      border: 0;
+      border-radius: 14px;
+      padding: 10px;
+      width: 100%;
+      text-align: left;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .srch-card:active {
+      transform: scale(0.98);
+    }
+
+    .srch-card img,
+    .srch-card .vid-th {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .srch-card small {
+      color: var(--pink);
+      font-weight: 600;
+      display: block;
+    }
+
+    .srch-card b {
+      display: block;
+      font-size: 0.92rem;
+    }
+
     /* 7-Column Calendar Grid */
     .cal {
       display: grid;
@@ -261,7 +334,7 @@
     }
 
     .item img {
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .item audio {
@@ -2077,7 +2150,7 @@
 
   <script>
     let S = JSON.parse(document.getElementById('data').textContent);
-    let page = 'home', edit = false, dirty = false, sel = '', selDay = 0, cur = '', muted = false, started = false;
+    let page = 'home', edit = false, dirty = false, sel = '', selDay = 0, q = '', cur = '', muted = false, started = false;
     const au = new Audio();
     au.loop = true;
 
@@ -2091,6 +2164,77 @@
       if (m1) return parseInt(m1[1], 10);
       const m2 = (e.title || '').match(/\b(\d{1,2})(?:st|nd|rd|th)?\b/i);
       return m2 ? parseInt(m2[1], 10) : 1;
+    }
+
+    // Simple typo-tolerant similarity (Levenshtein distance)
+    function dist(a, b) {
+      const m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      let prev = Array.from({ length: n + 1 }, (_, i) => i);
+      for (let i = 1; i <= m; i++) {
+        let cur = [i];
+        for (let j = 1; j <= n; j++) {
+          cur[j] = Math.min(
+            prev[j] + 1,
+            cur[j - 1] + 1,
+            prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+          );
+        }
+        prev = cur;
+      }
+      return prev[n];
+    }
+
+    function matchMemory(e, query) {
+      const raw = query.trim().toLowerCase();
+      if (!raw) return false;
+      const d = getDay(e);
+      const [y, m] = e.month.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const fullDate = dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      const shortDate = dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const hay = [
+        e.month,
+        `${e.month}-${pad(d)}`,
+        `${pad(d)}/${pad(m)}/${y}`,
+        `${pad(d)}-${pad(m)}-${y}`,
+        fullDate,
+        shortDate,
+        e.title || '',
+        e.text || ''
+      ].join(' ').toLowerCase();
+
+      // 1. Direct substring match (also ignore spaces so "panipuri" matches "pani puri")
+      if (hay.includes(raw) || hay.replace(/\s+/g, '').includes(raw.replace(/\s+/g, ''))) {
+        return true;
+      }
+
+      // 2. Word-by-word fuzzy match (allows 1–2 typos per word)
+      const qWords = raw.split(/\s+/).filter(Boolean);
+      const hWords = hay.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+      return qWords.every(qw => {
+        if (hay.includes(qw)) return true;
+        const maxErr = qw.length <= 3 ? 0 : qw.length <= 6 ? 1 : 2;
+        return maxErr > 0 && hWords.some(hw => Math.abs(hw.length - qw.length) <= maxErr && dist(qw, hw) <= maxErr);
+      });
+    }
+
+    function renderSearchCards(found) {
+      return found.length
+        ? found.map(m => {
+          const d = getDay(m);
+          const [yy, mm] = m.month.split('-').map(Number);
+          const lbl = new Date(yy, mm - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+          const thumb = m.img && !isVid(m.img)
+            ? h('img', { src: m.img, alt: '' })
+            : h('div', { class: 'vid-th' }, '🎬');
+          return h('button', {
+            class: 'srch-card',
+            onclick: () => { sel = m.month; selDay = d; render(); scrollTo(0, 0); }
+          }, thumb, h('div', 0, h('small', 0, lbl), h('b', 0, m.title || 'Memory')));
+        })
+        : [h('p', 0, 'No memories matched "' + q + '".')];
     }
 
     function h(t, a, ...k) {
@@ -2300,32 +2444,57 @@
           ...Array.from({ length: Math.max(1, last - startYear + 1) }, (_, i) => startYear + i)
         ])].sort((a, b) => a - b);
 
-        // 1. Year & Month Grid
+        // 1. Year & Month Grid + Smart Search
         if (!sel) {
+          const hits = q.trim() ? S.memories.filter(e => matchMemory(e, q)) : [];
+          const inp = h('input', {
+            type: 'search',
+            value: q,
+            placeholder: 'Search date (e.g. Feb 7) or memory (e.g. saree, pondi)…',
+            oninput: e => {
+              q = e.target.value;
+              const resBox = document.getElementById('srch-res');
+              const calBox = document.getElementById('yr-list');
+              if (!q.trim()) {
+                resBox.replaceChildren();
+                calBox.style.display = '';
+                return;
+              }
+              calBox.style.display = 'none';
+              resBox.replaceChildren(...renderSearchCards(S.memories.filter(m => matchMemory(m, q))));
+            }
+          });
+
           return [
             h('button', { class: 'btn s o', onclick: () => go('menu') }, '← Back to Menu'),
             h('h1', 0, 'Our Memories'),
-            h('p', 0, 'Pick a month ♥'),
-            ...years.map(y => {
-              return h('div', 0,
-                h('h2', 0, y),
-                h('div', { class: 'grid3' },
-                  ...Array.from({ length: 12 }, (_, m) => {
-                    const k = `${y}-${pad(m + 1)}`;
-                    const c = S.memories.filter(e => e.month === k).length;
-                    const cv = (S.covers || {})[k] || (S.memories.find(e => e.month === k && e.img && !isVid(e.img)) || {}).img;
-                    return h('button', {
-                      class: 'tile' + (c ? ' has' : '') + (cv ? ' cv' : ''),
-                      style: cv ? `background-image:linear-gradient(#0000,#000a),url('${cv}')` : '',
-                      onclick: () => { sel = k; selDay = 0; render(); scrollTo(0, 0); }
-                    },
-                      new Date(y, m, 1).toLocaleDateString(undefined, { month: 'short' }),
-                      c ? h('small', 0, '♥ ' + c) : null
-                    );
-                  })
-                )
-              );
-            })
+            h('p', 0, 'Pick a month or search ♥'),
+            h('div', { class: 'srch' }, inp),
+            h('div', { id: 'srch-res', class: 'srch-res' },
+              ...(q.trim() ? renderSearchCards(hits) : [])
+            ),
+            h('div', { id: 'yr-list', style: q.trim() ? 'display:none' : '' },
+              ...years.map(y => {
+                return h('div', 0,
+                  h('h2', 0, y),
+                  h('div', { class: 'grid3' },
+                    ...Array.from({ length: 12 }, (_, m) => {
+                      const k = `${y}-${pad(m + 1)}`;
+                      const c = S.memories.filter(e => e.month === k).length;
+                      const cv = (S.covers || {})[k] || (S.memories.find(e => e.month === k && e.img && !isVid(e.img)) || {}).img;
+                      return h('button', {
+                        class: 'tile' + (c ? ' has' : '') + (cv ? ' cv' : ''),
+                        style: cv ? `background-image:linear-gradient(#0000,#000a),url('${cv}')` : '',
+                        onclick: () => { sel = k; selDay = 0; render(); scrollTo(0, 0); }
+                      },
+                        new Date(y, m, 1).toLocaleDateString(undefined, { month: 'short' }),
+                        c ? h('small', 0, '♥ ' + c) : null
+                      );
+                    })
+                  )
+                );
+              })
+            )
           ];
         }
 
