@@ -3021,7 +3021,7 @@
           const allYears = [...new Set([
             ...Array.from({ length: now.getFullYear() - (S.startYear || 2022) + 1 }, (_, i) => (S.startYear || 2022) + i),
             ...S.memories.map(m => +m.month.split('-')[0])
-          ])].filter(Boolean).sort((a, b) => b - a);
+          ])].filter(Boolean).sort((a, b) => a - b);
 
           const out = [back(ev => go('menu', ev)), h('h2', 0, 'Our Memories')];
 
