@@ -2659,7 +2659,7 @@
         if (x.startsWith('on')) e[x] = a[x];
         else e.setAttribute(x, a[x]);
       }
-      for (const c of k.flat()) {
+      for (const c of k.flat(Infinity)) {
         if (c != null && c !== false) {
           e.append(c.nodeType ? c : document.createTextNode(c));
         }
