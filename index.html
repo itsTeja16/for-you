@@ -2,169 +2,152 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <title>For You ♥</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Quicksand:wght@400;600;700&amp;display=swap"
-    rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For My Love</title>
   <style>
     :root {
-      --bg: #fff0f3;
-      --card: #ffffff;
-      --ink: #5a1a2b;
-      --pink: #f25c78;
-      --soft: #fbd0d9;
-      --mut: #8a5563;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #fff5f7;
+      --bg2: #ffeef2;
+      --card: rgba(255, 255, 255, 0.88);
+      --ink: #2c1e24;
+      --mut: #7d616c;
+      --pink: #e84b73;
+      --pink2: #f25c78;
+      --bd: rgba(232, 75, 115, 0.18);
+      --sh: 0 10px 30px rgba(232, 75, 115, 0.12);
+      --orig-x: 50%;
+      --orig-y: 50%;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #2a1320;
-        --card: #3a1c2c;
-        --ink: #ffe3ea;
-        --soft: #5a2a40;
-        --mut: #d9a5b3;
+        --bg: #140f13;
+        --bg2: #1f161d;
+        --card: rgba(34, 24, 32, 0.9);
+        --ink: #f8eaf0;
+        --mut: #b99aa7;
+        --pink: #ff6b8f;
+        --pink2: #f25c78;
+        --bd: rgba(255, 107, 143, 0.22);
+        --sh: 0 10px 30px rgba(0, 0, 0, 0.42);
       }
     }
 
     :root[data-theme="dark"] {
-      --bg: #2a1320;
-      --card: #3a1c2c;
-      --ink: #ffe3ea;
-      --soft: #5a2a40;
-      --mut: #d9a5b3;
-    }
-
-    /* Circular Reveal Theme Transition */
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
-
-    ::view-transition-old(root) {
-      z-index: 1;
-    }
-
-    ::view-transition-new(root) {
-      z-index: 9999;
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
-      overscroll-behavior-y: none;
+      --bg: #140f13;
+      --bg2: #1f161d;
+      --card: rgba(34, 24, 32, 0.9);
+      --ink: #f8eaf0;
+      --mut: #b99aa7;
+      --pink: #ff6b8f;
+      --pink2: #f25c78;
+      --bd: rgba(255, 107, 143, 0.22);
+      --sh: 0 10px 30px rgba(0, 0, 0, 0.42);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
-      background: var(--bg);
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg) 60%);
       color: var(--ink);
-      font-family: Quicksand, system-ui, sans-serif;
-      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Rubber-band wrapper */
     #rb-wrap {
+      min-height: 100vh;
       will-change: transform;
-      transform-origin: center top;
+    }
+
+    #app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 96px;
+      position: relative;
+      z-index: 2;
     }
 
     main {
-      max-width: 520px;
-      margin: 18px auto;
-      padding: 26px 20px;
-      background: var(--card);
-      border-radius: 26px;
-      box-shadow: 0 8px 30px #f25c7830;
-      position: relative;
-      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      transform-origin: var(--orig-x, 50%) var(--orig-y, 20%);
-      animation: growIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      gap: 14px;
+      animation: fadeUp 0.35s ease;
     }
 
-    @keyframes growIn {
+    @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: scale(0.84) translateY(14px);
+        transform: translateY(10px);
       }
 
       to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: translateY(0);
       }
     }
 
-    /* Masked Scroll Edge at Bottom */
-    .scroll-mask {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 58px;
-      background: linear-gradient(to bottom, transparent, var(--bg) 92%);
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .scroll-mask.show {
-      opacity: 0.92;
-    }
-
-    h1,
-    h2 {
-      font-family: 'Dancing Script', cursive;
+    .big {
+      font-size: 3.4rem;
+      line-height: 1;
       color: var(--pink);
-      margin: 0.2em 0 0.3em;
-      font-size: 2.4rem;
-      line-height: 1.1;
+      margin-top: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
     }
 
     h2 {
-      font-size: 2.1rem;
+      margin: 6px 0 2px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      align-self: flex-start;
     }
 
     p {
-      line-height: 1.6;
+      margin: 0;
       color: var(--mut);
-    }
-
-    .big {
-      font-size: 4rem;
+      line-height: 1.55;
+      max-width: 580px;
     }
 
     .counter-pill {
-      display: inline-block;
-      margin: 6px 0 14px;
-      padding: 7px 16px;
-      border-radius: 99px;
-      background: var(--bg);
+      background: var(--card);
+      border: 1px solid var(--bd);
       color: var(--pink);
+      font-weight: 600;
       font-size: 0.88rem;
-      font-weight: 700;
-      border: 1.5px solid var(--soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--sh);
     }
 
     .btn {
-      background: var(--pink);
-      color: #fff;
       border: 0;
-      border-radius: 99px;
-      padding: 14px 28px;
-      font: 600 1.05rem Quicksand, sans-serif;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 12px 22px;
+      border-radius: 999px;
       cursor: pointer;
-      margin: 10px 4px;
+      box-shadow: var(--sh);
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
@@ -173,439 +156,316 @@
     }
 
     .btn.s {
-      padding: 8px 18px;
-      font-size: 0.9rem;
+      padding: 8px 14px;
+      font-size: 0.85rem;
     }
 
     .btn.o {
-      background: none;
-      border: 2px solid var(--pink);
-      color: var(--pink);
-    }
-
-    /* Secret Gate Screen */
-    .gate-box {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .gate-input {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 99px;
-      border: 2px solid var(--soft);
-      background: var(--bg);
+      background: var(--card);
       color: var(--ink);
-      font: 600 1rem Quicksand, sans-serif;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.2s;
+      border: 1px solid var(--bd);
+      box-shadow: none;
     }
 
-    .gate-input:focus {
-      border-color: var(--pink);
+    .gate-box {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .gate-input,
+    .form input,
+    .form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      outline: none;
     }
 
     .gate-err {
-      background: var(--bg);
-      border-left: 3px solid var(--pink);
-      border-radius: 10px;
-      padding: 10px 14px;
-      color: var(--ink);
-      font-size: 0.86rem;
-      line-height: 1.45;
-      text-align: left;
-      animation: shake 0.32s ease;
+      color: #e11d48;
+      font-size: 0.85rem;
+      line-height: 1.4;
     }
 
-    @keyframes shake {
-
-      0%,
-      100% {
-        transform: translateX(0);
-      }
-
-      25% {
-        transform: translateX(-6px);
-      }
-
-      75% {
-        transform: translateX(6px);
-      }
-    }
-
-    /* On This Day & Surprise Me Row */
-    .otd-card {
-      background: var(--bg);
-      border: 1.5px solid var(--soft);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin: 12px 0 8px;
+    .otd-card,
+    .srch-card {
+      width: 100%;
+      max-width: 460px;
       display: flex;
       align-items: center;
       gap: 12px;
       text-align: left;
-      width: 100%;
-      cursor: pointer;
+      padding: 10px;
+      border-radius: 18px;
+      border: 1px solid var(--bd);
+      background: var(--card);
       color: var(--ink);
-      font: inherit;
-      transition: transform 0.15s ease;
-    }
-
-    .otd-card:active {
-      transform: scale(0.98);
+      cursor: pointer;
+      box-shadow: var(--sh);
     }
 
     .otd-card img,
-    .otd-card .otd-th {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
+    .srch-card img,
+    .otd-th,
+    .vid-th {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
       object-fit: cover;
       flex-shrink: 0;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-    }
-
-    .otd-card small {
-      color: var(--pink);
-      font-weight: 700;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      display: block;
-    }
-
-    .otd-card b {
-      display: block;
-      font-size: 0.92rem;
-    }
-
-    .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 16px;
+      place-items: center;
+      background: var(--bg2);
+      font-size: 1.35rem;
     }
 
-    .tile {
-      background: var(--bg);
-      border: 0;
-      border-radius: 18px;
-      padding: 22px 8px;
-      color: var(--ink);
-      font: 600 1rem Quicksand, sans-serif;
-      cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .tile:active {
-      transform: scale(0.95);
-    }
-
-    .tile span {
+    .otd-card small,
+    .srch-card small {
       display: block;
-      font-size: 2rem;
-      margin-bottom: 6px;
+      color: var(--pink);
+      font-size: 0.78rem;
+    }
+
+    .otd-card b,
+    .srch-card b {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .grid,
+    .cat-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
     }
 
     .grid3 {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .cat-grid .tile {
-      min-height: 132px;
-      padding: 14px 10px;
-      font-size: 0.95rem;
+    .tile {
+      min-height: 104px;
+      padding: 14px;
+      border-radius: 20px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--ink);
       font-weight: 600;
+      font-size: 0.96rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--sh);
+      background-size: cover;
+      background-position: center;
     }
 
-    .grid3 .tile {
-      padding: 16px 4px;
-    }
-
-    .tile.has {
-      background: var(--soft);
+    .tile span {
+      font-size: 1.65rem;
     }
 
     .tile small {
-      display: block;
-      color: var(--pink);
-      margin-top: 4px;
+      color: var(--mut);
+      font-weight: 500;
+      font-size: 0.78rem;
     }
 
     .tile.cv {
-      background-size: cover;
-      background-position: center;
       color: #fff;
-      min-height: 96px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      text-shadow: 0 1px 4px #000c;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      border-color: transparent;
     }
 
     .tile.cv small {
-      color: #fff;
+      color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Expanding Search Icon -> Pill Bar */
     .srch-row {
+      width: 100%;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      margin: 12px 0 8px;
       flex-wrap: wrap;
     }
 
     .srch-exp {
-      position: relative;
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 99px;
-      background: var(--bg);
-      border: 2px solid var(--soft);
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 999px;
+      padding: 4px 8px;
+      width: 44px;
+      height: 44px;
       overflow: hidden;
-      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
-      cursor: pointer;
+      transition: width 0.28s ease;
     }
 
     .srch-exp.open {
-      width: 100%;
-      border-color: var(--pink);
-      box-shadow: 0 4px 16px #f25c7822;
-      cursor: text;
-    }
-
-    .srch-exp .srch-ico {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 0;
-      color: var(--ink);
-      cursor: pointer;
-      padding: 0;
+      width: min(100%, 420px);
+      padding: 4px 12px;
     }
 
     .srch-exp input {
-      width: 0;
-      opacity: 0;
       border: 0;
       background: transparent;
       color: var(--ink);
-      font: 600 0.92rem Quicksand, sans-serif;
+      font: inherit;
+      width: 100%;
       outline: none;
-      padding: 0;
-      transition: opacity 0.2s ease, width 0.3s ease;
+      display: none;
     }
 
     .srch-exp.open input {
-      width: 100%;
-      opacity: 1;
-      padding: 10px 4px 10px 2px;
-    }
-
-    .srch-exp .srch-clr {
-      display: none;
-      background: none;
-      border: 0;
-      color: var(--mut);
-      cursor: pointer;
-      padding: 0 12px 0 4px;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    .srch-exp.open .srch-clr {
       display: block;
     }
 
-    /* Filter Chips */
+    .srch-ico,
+    .srch-clr {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      cursor: pointer;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+    }
+
+    .srch-clr {
+      display: none;
+    }
+
+    .srch-exp.open .srch-clr {
+      display: grid;
+    }
+
     .chips {
       display: flex;
-      justify-content: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin: 6px 0 12px;
+      justify-content: center;
     }
 
     .chip {
-      padding: 6px 13px;
-      border-radius: 99px;
-      border: 1.5px solid var(--soft);
-      background: var(--bg);
+      border: 1px solid var(--bd);
+      background: var(--card);
       color: var(--mut);
-      font: 600 0.8rem Quicksand, sans-serif;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .chip.on {
       background: var(--pink);
-      border-color: var(--pink);
       color: #fff;
+      border-color: var(--pink);
     }
 
     .srch-res {
+      width: 100%;
       display: grid;
       gap: 10px;
-      margin-top: 10px;
-      text-align: left;
+      justify-items: center;
     }
 
-    .srch-card {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--bg);
-      border: 0;
-      border-radius: 14px;
-      padding: 10px;
-      width: 100%;
-      text-align: left;
-      color: var(--ink);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .srch-card:active {
-      transform: scale(0.98);
-    }
-
-    .srch-card img,
-    .srch-card .vid-th {
-      width: 56px;
-      height: 56px;
-      object-fit: cover;
-      border-radius: 10px;
-      flex-shrink: 0;
-      background: var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-    }
-
-    .srch-card small {
-      color: var(--pink);
-      font-weight: 600;
-      display: block;
-    }
-
-    .srch-card b {
-      display: block;
-      font-size: 0.92rem;
-    }
-
-    /* 7-Column Calendar Grid */
     .cal {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-top: 14px;
     }
 
     .cal-hd {
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--mut);
-      padding-bottom: 4px;
-      text-transform: uppercase;
+      padding: 4px 0;
     }
 
     .cal-day {
-      aspect-ratio: 1 / 1.12;
+      aspect-ratio: 1 / 1;
       border-radius: 12px;
-      border: 0;
-      background: var(--bg);
+      border: 1px solid var(--bd);
+      background: var(--card);
       color: var(--mut);
-      font: 600 0.85rem Quicksand, sans-serif;
+      font-size: 0.82rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 3px 2px;
+      background-size: cover;
+      background-position: center;
       cursor: default;
-      opacity: 0.65;
-      transition: transform 0.15s ease;
     }
 
     .cal-day.has {
-      opacity: 1;
-      background: var(--soft);
-      color: var(--ink);
+      color: var(--pink);
+      font-weight: 700;
       cursor: pointer;
-    }
-
-    .cal-day.has:active {
-      transform: scale(0.95);
+      border-color: var(--pink);
     }
 
     .cal-day.cv {
-      background-size: cover;
-      background-position: center;
       color: #fff;
-      justify-content: flex-end;
-      text-shadow: 0 1px 4px #000d;
+      border-color: transparent;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
 
     .cal-day small {
-      font-size: 0.65rem;
-      color: var(--pink);
-      line-height: 1.1;
-      margin-top: 2px;
+      font-size: 0.62rem;
+      line-height: 1;
     }
 
-    .cal-day.cv small {
-      color: #fff;
+    .nav-pair {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     .item {
-      background: var(--bg);
-      border-radius: 16px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 22px;
       padding: 14px;
-      margin: 12px 0;
+      box-shadow: var(--sh);
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       position: relative;
     }
 
     .item img,
     .item video {
       width: 100%;
-      border-radius: 12px;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .item img {
-      cursor: pointer;
-    }
-
-    .item audio {
-      width: 100%;
-      margin-top: 8px;
+      max-height: 520px;
+      object-fit: cover;
+      border-radius: 14px;
+      cursor: zoom-in;
+      background: #000;
     }
 
     .item-meta {
@@ -613,184 +473,119 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 2px;
     }
 
     .item small {
       color: var(--pink);
-      font-weight: 600;
-      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
     }
 
     .item p {
-      margin: 6px 0 0;
-      white-space: pre-line;
-    }
-
-    /* Liquid Hold-to-Favourite Heart */
-    .liq-btn {
-      background: none;
-      border: 0;
-      padding: 4px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      touch-action: none;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .liq-btn:active {
-      transform: scale(1.15);
-    }
-
-    .liq-btn svg {
-      width: 28px;
-      height: 28px;
-      display: block;
-      overflow: visible;
-    }
-
-    .liq-fill {
-      transition: y 0.08s linear;
-    }
-
-    .liq-btn.fav .liq-heart-outline {
-      stroke: var(--pink);
-    }
-
-    .form {
-      border: 2px dashed var(--pink);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 18px;
-      display: grid;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .form input,
-    .form textarea {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--soft);
-      background: var(--bg);
       color: var(--ink);
-      font: inherit;
-    }
-
-    .hint {
-      font-size: 0.8rem;
-      color: var(--mut);
-      line-height: 1.4;
+      white-space: pre-wrap;
+      max-width: none;
     }
 
     .card-actions {
       position: absolute;
+      top: 10px;
       right: 10px;
-      top: 8px;
       display: flex;
       gap: 6px;
+      z-index: 3;
     }
 
     .x {
+      border: 1px solid var(--bd);
       background: var(--card);
-      border: 1px solid var(--soft);
-      border-radius: 50%;
+      color: var(--ink);
+      border-radius: 999px;
       width: 28px;
       height: 28px;
-      color: var(--pink);
       cursor: pointer;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .nav-pair {
+    .liq-btn {
+      border: 0;
+      background: transparent;
+      width: 34px;
+      height: 34px;
+      padding: 4px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .liq-btn svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .form {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 14px;
+      text-align: left;
     }
 
     details {
-      background: var(--bg);
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--bd);
       border-radius: 16px;
-      padding: 14px;
-      margin: 12px 0;
+      padding: 12px 14px;
       text-align: left;
     }
 
     summary {
       font-weight: 600;
       cursor: pointer;
-      color: var(--pink);
     }
 
     .bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
-      justify-content: center;
       gap: 8px;
-      margin: 18px auto 34px;
-      flex-wrap: wrap;
-      max-width: 520px;
-      position: relative;
-      z-index: 5;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      box-shadow: var(--sh);
+      backdrop-filter: blur(12px);
+      z-index: 10;
     }
 
     #toast {
       position: fixed;
+      top: 16px;
       left: 50%;
-      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      background: var(--ink);
-      color: var(--bg);
-      padding: 8px 18px;
-      border-radius: 99px;
-      z-index: 9999;
+      background: #1f161d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
       display: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
-    .hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .hearts i {
-      position: absolute;
-      top: -30px;
-      color: var(--pink);
-      opacity: 0.35;
-      font-style: normal;
-      animation: f 11s linear infinite;
-    }
-
-    @keyframes f {
-      to {
-        transform: translateY(110vh) rotate(40deg);
-      }
-    }
-
-    /* Full-Screen Lightbox Viewer */
     #lb {
       position: fixed;
       inset: 0;
-      background: rgba(15, 8, 12, 0.94);
-      z-index: 999;
+      background: rgba(0, 0, 0, 0.92);
       display: none;
       flex-direction: column;
+      z-index: 60;
     }
 
     #lb.open {
@@ -799,54 +594,89 @@
 
     .lb-top {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 12px 16px;
+      padding: 12px;
       background: rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
     }
 
     .lb-top button {
-      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 99px;
-      padding: 6px 14px;
-      font: 600 0.9rem Quicksand, sans-serif;
+      border-radius: 999px;
+      padding: 6px 12px;
       cursor: pointer;
-    }
-
-    .lb-top button:active {
-      transform: scale(0.95);
     }
 
     .lb-stage {
       flex: 1;
+      display: grid;
+      place-items: center;
       overflow: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 16px;
-      touch-action: pan-x pan-y pinch-zoom;
     }
 
     .lb-stage img {
       max-width: 100%;
       max-height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-      transition: width 0.18s ease, height 0.18s ease;
-    }
-
-    .lb-stage.zoomed {
-      align-items: flex-start;
-      justify-content: flex-start;
+      border-radius: 10px;
+      transition: width 0.2s ease;
     }
 
     .lb-stage.zoomed img {
       max-width: none;
       max-height: none;
+    }
+
+    #scroll-mask {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 88px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(to top, var(--bg), transparent);
+      transition: opacity 0.25s ease;
+      z-index: 5;
+    }
+
+    #scroll-mask.show {
+      opacity: 1;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hearts i {
+      position: absolute;
+      bottom: -40px;
+      font-style: normal;
+      color: var(--pink);
+      opacity: 0.16;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(-115vh) rotate(25deg);
+      }
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--mut);
     }
   </style>
 </head>
@@ -855,7 +685,7 @@
   <div id="rb-wrap">
     <div id="app"></div>
   </div>
-  <div id="scroll-mask" class="scroll-mask"></div>
+  <div id="scroll-mask"></div>
 
   <script id="data" type="application/json">
 {
@@ -3228,121 +3058,121 @@
       "audio": ""
     },
     {
-  "id": 283,
-  "month": "2025-06",
-  "title": "June 1st — How Pretty Is My Souju! 😍✨",
-  "img": "assets/photos/2025/06/2025-06-01-00.jpg",
-  "text": "OMG you look so pretty in this dress, Souj! I just love how insanely cute you are!! 🥰💖",
-  "audio": ""
-},
-{
-  "id": 284,
-  "month": "2025-06",
-  "title": "June 1st — Qualifier 1 Win & The Virat Hope ❤️‍🔥🏏",
-  "img": "",
-  "video": "assets/photos/2025/06/2025-06-01.mp4",
-  "text": "Flashback to 30th May 2025 — RCB vs PBKS Qualifier 1! We defeated them and marched straight into the IPL 2025 Finals! The hope was at an all-time high. This video explaining Virat hits home for every single RCB fan — we waited and hoped since 2008, came close 3 times, and fell short. But this time felt different. A much better team, and a much bigger dream of finally lifting that trophy! 🏆🙏",
-  "audio": ""
-},
-{
-  "id": 285,
-  "month": "2025-06",
-  "title": "June 3rd — Finals Day Fit Check ❤️🖤",
-  "img": "assets/photos/2025/06/2025-06-03.jpg",
-  "text": "Finally the day arrived — 3rd June 2025, RCB vs PBKS IPL 2025 Finals! All suited up in the RCB jersey, heart racing, ready for history. Ee Sala Cup Namdu! 🔥🏏",
-  "audio": ""
-},
-{
-  "id": 286,
-  "month": "2025-06",
-  "title": "June 3rd — Prayers at Karyasiddhi Anjaneya Temple 🙏✨",
-  "img": "assets/photos/2025/06/2025-06-03-01.jpg",
-  "text": "Went to Karyasiddhi Anjaneya Temple to pray with everything I had that we finally win it this time. Needed all the blessings on our side! 🪔❤️",
-  "audio": ""
-},
-{
-  "id": 287,
-  "month": "2025-06",
-  "title": "June 3rd — WE DID IT! 18 Years of Wait Is Over!! 🏆😭🔥",
-  "img": "",
-  "video": "assets/photos/2025/06/2025-06-03-02.mp4",
-  "text": "We batted first and put up 190 on the board. When Punjab came to chase, we didn't know what to expect — until that 1st wicket fell in the 5th over! You have no idea how loud we were screaming in Abhi's house after Phil Salt pulled off that unreal catch! 🙌 Then the absolute game-changer and my fav player of the match, Klutch Pandya, bowled 4 overs for just 17 runs with 2 massive wickets — GOAT all-rounder, hands down the reason we won! 🔥 And Bhuvi's ice-cold 17th over with 2 wickets completely flipped the game. By the time Hazlewood bowled those 2 dot balls, we were already off our seats ready to erupt! SOUJU IT WAS SO SPECIAL!! For the kid who cried through the 2016 Finals heartbreak, this healed that wound forever. 18 long years of waiting, and every single second was worth it. I JUST LOVE RCB. WE ARE THE BEST FRANCHISE EVER!! ❤️🖤🏆",
-  "audio": ""
-},
-{
-  "id": 288,
-  "month": "2025-06",
-  "title": "June 3rd — Virat, AB & Gayle Together With The Cup 🐐👑",
-  "img": "assets/photos/2025/06/2025-06-03-03.jpg",
-  "text": "Watching Virat, AB, and Gayle lift the trophy together was the ultimate icing on the cake! It would've been picture-perfect if they were still playing for us, but seeing my childhood heroes finally hold the dream trophy side by side made it infinitely more special. I love them so much — you don't know how happy this sight made me. 🥹🏆❤️",
-  "audio": ""
-},
-{
-  "id": 289,
-  "month": "2025-06",
-  "title": "June 4th — Bengaluru Roars: Sanju Bday Ge Perfect Gift! 🎆🔥",
-  "img": "",
-  "video": "assets/photos/2025/06/2025-06-04-00.mp4",
-  "text": "\"Sanju Bday ge perfect gift!\" 😂 The celebration across Bengaluru that night was deafening — louder than anything else on earth. It was the night the whole city waited 18 years for, and a night I will never forget in my life. And those fireworks? Absolutely lit! 🎆🥳❤️",
-  "audio": ""
-},
-{
-  "id": 290,
-  "month": "2025-06",
-  "title": "June 4th — The Noon of Disaster 💔🕯️",
-  "img": "",
-  "video": "assets/photos/2025/06/2025-06-04-04.mp4",
-  "text": "A heartbreaking noon that left a permanent black mark on RCB's legacy — the tragic stampede that took the lives of 11 loyal fans. 💔 I got a ton of scolding from family and you for going to Vidhana Soudha, but the kid who grew up loving RCB just couldn't give up the chance to witness the celebration... and in the end, I couldn't even catch a glimpse of a single player in that sea of people. May those 11 souls rest in peace. 🙏",
-  "audio": ""
-},
-{
-  "id": 291,
-  "month": "2025-06",
-  "title": "June 4th — 3 Lakh+ RCBians at Vidhana Soudha 🔴🌊",
-  "img": "assets/photos/2025/06/2025-06-04-03.jpg",
-  "text": "Over 3 lakh RCBians gathered outside Vidhana Soudha to welcome our boys home with the trophy. Unreal scenes, an ocean of red and black. ❤️🖤",
-  "audio": ""
-},
-{
-  "id": 292,
-  "month": "2025-06",
-  "title": "June 15th — My One & Only Sister 👼💖",
-  "img": "assets/photos/2025/06/2025-06-15.jpg",
-  "text": "My one and only sister — she's sooo cuteee! Look at how genuinely happy I look in this pic with her. She's truly an angel, Souju. 🥰🤍",
-  "audio": ""
-},
-{
-  "id": 293,
-  "month": "2025-06",
-  "title": "June 26th — Last Day of B.Com & My Thank You Note 📝🎓",
-  "img": "assets/photos/2025/06/2025-06-26.jpg",
-  "text": "My thank-you note to you for all the memories of B.Com. The final day of our 6th Sem exam — the day our combined college life officially came to an end. Man, I wish I could rewind to Day 1 of B.Com and relive every single moment with you all over again. 🥺❤️",
-  "audio": ""
-},
-{
-  "id": 294,
-  "month": "2025-06",
-  "title": "June 26th — Your Thank You Note to Me 😭💌",
-  "img": "assets/photos/2025/06/2025-06-26-00.jpg",
-  "text": "Your thank-you note for me! 😭❤️ I still hate that the words got smudged, because every single word you wrote meant the world to me. Keeping this forever. 🥹",
-  "audio": ""
-},
-{
-  "id": 295,
-  "month": "2025-06",
-  "title": "June 26th — Certified 'Kamangis' 🤪💞",
-  "img": "assets/photos/2025/06/2025-06-26-01.jpg",
-  "text": "We are absolute 'Kamangis' — literal dumbasses, and easily the cutest pair in the entire world. 😂❤️",
-  "audio": ""
-},
-{
-  "id": 296,
-  "month": "2025-06",
-  "title": "June 26th — Thank You for the Heart Tattoo, Love 🖤🫶",
-  "img": "assets/photos/2025/06/2025-06-26-02.jpg",
-  "text": "Thank you for the heart tattoo, love. Little moments like this stay with me forever. ❤️✨",
-  "audio": ""
-},
+      "id": 283,
+      "month": "2025-06",
+      "title": "June 1st — How Pretty Is My Souju! 😍✨",
+      "img": "assets/photos/2025/06/2025-06-01-00.jpeg",
+      "text": "OMG you look so pretty in this dress, Souj! I just love how insanely cute you are!! 🥰💖",
+      "audio": ""
+    },
+    {
+      "id": 284,
+      "month": "2025-06",
+      "title": "June 1st — Qualifier 1 Win & The Virat Hope ❤️‍🔥🏏",
+      "img": "",
+      "video": "assets/photos/2025/06/2025-06-01.mp4",
+      "text": "Flashback to 30th May 2025 — RCB vs PBKS Qualifier 1! We defeated them and marched straight into the IPL 2025 Finals! The hope was at an all-time high. This video explaining Virat hits home for every single RCB fan — we waited and hoped since 2008, came close 3 times, and fell short. But this time felt different. A much better team, and a much bigger dream of finally lifting that trophy! 🏆🙏",
+      "audio": ""
+    },
+    {
+      "id": 285,
+      "month": "2025-06",
+      "title": "June 3rd — Finals Day Fit Check ❤️🖤",
+      "img": "assets/photos/2025/06/2025-06-03.jpeg",
+      "text": "Finally the day arrived — 3rd June 2025, RCB vs PBKS IPL 2025 Finals! All suited up in the RCB jersey, heart racing, ready for history. Ee Sala Cup Namdu! 🔥🏏",
+      "audio": ""
+    },
+    {
+      "id": 286,
+      "month": "2025-06",
+      "title": "June 3rd — Prayers at Karyasiddhi Anjaneya Temple 🙏✨",
+      "img": "assets/photos/2025/06/2025-06-03-01.jpeg",
+      "text": "Went to Karyasiddhi Anjaneya Temple to pray with everything I had that we finally win it this time. Needed all the blessings on our side! 🪔❤️",
+      "audio": ""
+    },
+    {
+      "id": 287,
+      "month": "2025-06",
+      "title": "June 3rd — WE DID IT! 18 Years of Wait Is Over!! 🏆😭🔥",
+      "img": "",
+      "video": "assets/photos/2025/06/2025-06-03-02.mp4",
+      "text": "We batted first and put up 190 on the board. When Punjab came to chase, we didn't know what to expect — until that 1st wicket fell in the 5th over! You have no idea how loud we were screaming in Abhi's house after Phil Salt pulled off that unreal catch! 🙌 Then the absolute game-changer and my fav player of the match, Klutch Pandya, bowled 4 overs for just 17 runs with 2 massive wickets — GOAT all-rounder, hands down the reason we won! 🔥 And Bhuvi's ice-cold 17th over with 2 wickets completely flipped the game. By the time Hazlewood bowled those 2 dot balls, we were already off our seats ready to erupt! SOUJU IT WAS SO SPECIAL!! For the kid who cried through the 2016 Finals heartbreak, this healed that wound forever. 18 long years of waiting, and every single second was worth it. I JUST LOVE RCB. WE ARE THE BEST FRANCHISE EVER!! ❤️🖤🏆",
+      "audio": ""
+    },
+    {
+      "id": 288,
+      "month": "2025-06",
+      "title": "June 3rd — Virat, AB & Gayle Together With The Cup 🐐👑",
+      "img": "assets/photos/2025/06/2025-06-03-03.jpeg",
+      "text": "Watching Virat, AB, and Gayle lift the trophy together was the ultimate icing on the cake! It would've been picture-perfect if they were still playing for us, but seeing my childhood heroes finally hold the dream trophy side by side made it infinitely more special. I love them so much — you don't know how happy this sight made me. 🥹🏆❤️",
+      "audio": ""
+    },
+    {
+      "id": 289,
+      "month": "2025-06",
+      "title": "June 4th — Bengaluru Roars: Sanju Bday Ge Perfect Gift! 🎆🔥",
+      "img": "",
+      "video": "assets/photos/2025/06/2025-06-04-00.mp4",
+      "text": "\"Sanju Bday ge perfect gift!\" 😂 The celebration across Bengaluru that night was deafening — louder than anything else on earth. It was the night the whole city waited 18 years for, and a night I will never forget in my life. And those fireworks? Absolutely lit! 🎆🥳❤️",
+      "audio": ""
+    },
+    {
+      "id": 290,
+      "month": "2025-06",
+      "title": "June 4th — The Noon of Disaster 💔🕯️",
+      "img": "",
+      "video": "assets/photos/2025/06/2025-06-04-04.mp4",
+      "text": "A heartbreaking noon that left a permanent black mark on RCB's legacy — the tragic stampede that took the lives of 11 loyal fans. 💔 I got a ton of scolding from family and you for going to Vidhana Soudha, but the kid who grew up loving RCB just couldn't give up the chance to witness the celebration... and in the end, I couldn't even catch a glimpse of a single player in that sea of people. May those 11 souls rest in peace. 🙏",
+      "audio": ""
+    },
+    {
+      "id": 291,
+      "month": "2025-06",
+      "title": "June 4th — 3 Lakh+ RCBians at Vidhana Soudha 🔴🌊",
+      "img": "assets/photos/2025/06/2025-06-04-03.jpeg",
+      "text": "Over 3 lakh RCBians gathered outside Vidhana Soudha to welcome our boys home with the trophy. Unreal scenes, an ocean of red and black. ❤️🖤",
+      "audio": ""
+    },
+    {
+      "id": 292,
+      "month": "2025-06",
+      "title": "June 15th — My One & Only Sister 👼💖",
+      "img": "assets/photos/2025/06/2025-06-15.jpeg",
+      "text": "My one and only sister — she's sooo cuteee! Look at how genuinely happy I look in this pic with her. She's truly an angel, Souju. 🥰🤍",
+      "audio": ""
+    },
+    {
+      "id": 293,
+      "month": "2025-06",
+      "title": "June 26th — Last Day of B.Com & My Thank You Note 📝🎓",
+      "img": "assets/photos/2025/06/2025-06-26.jpeg",
+      "text": "My thank-you note to you for all the memories of B.Com. The final day of our 6th Sem exam — the day our combined college life officially came to an end. Man, I wish I could rewind to Day 1 of B.Com and relive every single moment with you all over again. 🥺❤️",
+      "audio": ""
+    },
+    {
+      "id": 294,
+      "month": "2025-06",
+      "title": "June 26th — Your Thank You Note to Me 😭💌",
+      "img": "assets/photos/2025/06/2025-06-26-00.jpeg",
+      "text": "Your thank-you note for me! 😭❤️ I still hate that the words got smudged, because every single word you wrote meant the world to me. Keeping this forever. 🥹",
+      "audio": ""
+    },
+    {
+      "id": 295,
+      "month": "2025-06",
+      "title": "June 26th — Certified 'Kamangis' 🤪💞",
+      "img": "assets/photos/2025/06/2025-06-26-01.jpeg",
+      "text": "We are absolute 'Kamangis' — literal dumbasses, and easily the cutest pair in the entire world. 😂❤️",
+      "audio": ""
+    },
+    {
+      "id": 296,
+      "month": "2025-06",
+      "title": "June 26th — Thank You for the Heart Tattoo, Love 🖤🫶",
+      "img": "assets/photos/2025/06/2025-06-26-02.jpeg",
+      "text": "Thank you for the heart tattoo, love. Little moments like this stay with me forever. ❤️✨",
+      "audio": ""
+    },
     {
       "id": 297,
       "month": "2024-03",
@@ -3371,169 +3201,167 @@
       "audio": ""
     },
     {
-  "id": 300,
-  "month": "2025-07",
-  "title": "July 8th — Happy Birthday My Carrot Alwa! 🎂😭💗",
-  "img": "",
-  "video": "assets/photos/2025/07/2025-07-08-01.mp4",
-  "text": "Happppieeessttttttt Bday My Carrot Alwa 😭🫂🫶🏻💗 You are my happiness idiot 😭💗🫂 Hope you get all the happiness in the world 🥹🫶✨ From not knowing each other 3 years ago on this day to becoming the most important people of each other's lives 😭🫶🏻🥹🤌 We were destined to be together from the beginning 😝😚💗 Souju you are the most amazing, beautiful, and loveable woman I have ever seen 😭🥺🫶🏻🫂💫 Thankyouuuuu sooo much for being my backbone idiot 😭🥺💗🫂🫶 You are everything anyone could ever wish for 😍🥺 It's been 516 days since we got committed and to be honest it feels like just yesterday 😂😚 Promise me we will make it 36,524 days and more together 😭😭🥺🫂🫶🏻💗🤌🏻",
-  "audio": ""
-},
-{
-  "id": 301,
-  "month": "2025-07",
-  "title": "July 8th — My Manual For Life 📖💞",
-  "img": "",
-  "video": "assets/photos/2025/07/2025-07-08-02.mp4",
-  "text": "Souju you literally are the BEST THING that ever happened to me in my life 😭🥺🫶🏻🫂💗🤌🏻✨💫 Without your msg and presence I can't even do anything Souj 🥺🫂 You are my manual for life 😝😚💗 Let us see the future together and celebrate 100 more birthdays of you 🥹🥰🫶🏻 with our mini versions 😝😂😚 Stay happy and I hope you find alllllll the SUCCESS in your life 🥺😭🫶🏻💗🫂😇",
-  "audio": ""
-},
-{
-  "id": 302,
-  "month": "2025-07",
-  "title": "July 8th — All Your Official Nicknames 🐻👑",
-  "img": "",
-  "video": "assets/photos/2025/07/2025-07-08-03.mp4",
-  "text": "Souuujjjuuuuu 🥺😭🫶🏻💗 you are my Pookie Bear 🐻 Honey Bun Sugar Plum Carrot Alwa Cutie Pie 🥰 Pretty Little Baby 👶 Dumboo My Princess And Queen 👸🏻 Kandhaaaamaaa 😚 Tubelight 😝 Kothii Marii 😚🙉 Love of My Life 🫀 Darling 😘 Baby Doll 🥹 Beautiful Lady 😻",
-  "audio": ""
-},
-{
-  "id": 303,
-  "month": "2025-07",
-  "title": "July 8th — Nin Birthday Cakeuu 🍰✨",
-  "img": "assets/photos/2025/07/2025-07-08-04.jpg",
-  "text": "Nin birthday cakeuu! I know it was kinda small, but that cake tasted pretty good and the way they decorated it was super cute too. 🎂💖",
-  "audio": ""
-},
-{
-  "id": 304,
-  "month": "2025-07",
-  "title": "July 8th — Feeding My Birthday Girl 🍰🥰",
-  "img": "assets/photos/2025/07/2025-07-08-05.jpg",
-  "text": "Happy birthday, Soujuuu! Here is a cute image of me feeding you cake. I feel this picture is just so adorable. I love you so much! ❤️🫶",
-  "audio": ""
-},
-{
-  "id": 305,
-  "month": "2025-07",
-  "title": "July 8th — Birthday Squad Pic 📸🥳",
-  "img": "assets/photos/2025/07/2025-07-08-06.jpg",
-  "text": "This day was wonderful! Here is a group pic of us. I really enjoyed every bit of it — even though we couldn't go alone, celebrating with the whole group was such a good way to mark your birthday. I love you. ❤️✨",
-  "audio": ""
-},
-{
-  "id": 306,
-  "month": "2025-07",
-  "title": "July 8th — Literal Princess in Purple 💜👑",
-  "img": "assets/photos/2025/07/2025-07-08-07.jpg",
-  "text": "I was honestly scared and didn't know how this dress would look on you, but it absolutely matches you! You look extremely pretty in this purple dress — literally like a princess. 🥺💜",
-  "audio": ""
-},
-{
-  "id": 307,
-  "month": "2025-07",
-  "title": "July 8th — Proud Boyfriend Pick 😌✨",
-  "img": "assets/photos/2025/07/2025-07-08-08.jpg",
-  "text": "This dress is so pretty on you; it looks perfect! You look pretty in literally everything, but I was extra proud of myself for picking this one for you. Extremely pretty! 😍💗",
-  "audio": ""
-},
-{
-  "id": 308,
-  "month": "2025-07",
-  "title": "July 8th — Crazy Faces Edition 🤪💖",
-  "img": "assets/photos/2025/07/2025-07-08-09.jpg",
-  "text": "Lol, I just had to leave this here — you with your crazy faces are simply too adorable and cute! 😂❤️",
-  "audio": ""
-},
-{
-  "id": 309,
-  "month": "2025-07",
-  "title": "July 8th — Wishing I Was Sanju Right Here 🫶😭",
-  "img": "assets/photos/2025/07/2025-07-08-10.jpg",
-  "text": "I wish I was in place of Sanju doing that hand heart! I love you. You look so pretty and cute at the exact same time in this dress. I adore you. 🫶💜",
-  "audio": ""
-},
-{
-  "id": 310,
-  "month": "2025-07",
-  "title": "July 13th — Our First Time at ISKCON 🙏✨",
-  "img": "assets/photos/2025/07/2025-07-13.jpg",
-  "text": "We went to ISKCON for the first time! You looked so cute this day mann — straight-up gorgeous! 🪔😍",
-  "audio": ""
-},
-{
-  "id": 311,
-  "month": "2025-07",
-  "title": "July 15th — Devarayanadurga Hills Gang Outing ⛰️🚗",
-  "img": "assets/photos/2025/07/2025-07-15.jpg",
-  "text": "Me, MB, and Kiran² — Devarayanadurga Hills ge hogidh dina! Loved the place, such a fun day outing. 🌿😎",
-  "audio": ""
-},
-{
-  "id": 312,
-  "month": "2025-07",
-  "title": "July 18th — Heart Stealer Alert 😜💘",
-  "img": "assets/photos/2025/07/2025-07-18.jpg",
-  "text": "You with your cute funny faces, stealing my heart again and again without even trying. 🥰✨",
-  "audio": ""
-},
-{
-  "id": 313,
-  "month": "2025-07",
-  "title": "July 19th — Too Damn Hot to Handle 🔥😍",
-  "img": "",
-  "video": "assets/photos/2025/07/2025-07-19-01.mp4",
-  "text": "\"Snana madkond ready adhmele kalsidh pic\" — you just look so damn hot, girl! I freaking love youuu, I am literally addicted to youuuu. 🔥❤️‍🔥",
-  "audio": ""
-},
-{
-  "id": 314,
-  "month": "2025-07",
-  "title": "July 19th — Forced Shopping Trip 😂🛍️",
-  "img": "assets/photos/2025/07/2025-07-19.jpg",
-  "text": "You went to buy pants completely against your will because Amma forced you — wearing a crop top and Crocs even though you didn't like either of them, lol! 😂💗",
-  "audio": ""
-},
-{
-  "id": 315,
-  "month": "2025-07",
-  "title": "July 20th — IKEA Cricketer of the Year 🏏😂",
-  "img": "assets/photos/2025/07/2025-07-20.jpg",
-  "text": "You with your cricketing pose in IKEA! \"But still bat na gadhe thara edkondidiya, lol!\" 😂🏏",
-  "audio": ""
-},
-{
-  "id": 316,
-  "month": "2025-07",
-  "title": "July 26th — Gandhi Bazaar Beauty 😍✨",
-  "img": "assets/photos/2025/07/2025-07-26.jpg",
-  "text": "You went to Gandhi Bazaar with Sanju to buy some guide for her while Appa and Amma had gone on a ride. Seriously, how can you look so hot even in a normal t-shirt? God-damn beauty you are! 🔥💖",
-  "audio": ""
-},
-{
-  "id": 317,
-  "month": "2025-07",
-  "title": "July 27th — Isobel Coffee House Brunch Date ☕🤍",
-  "img": "assets/photos/2025/07/2025-07-27.jpg",
-  "text": "Isobel Coffee House, Jayanagar — your and Sanju's brunch date since you couldn't go for your bday! You look so damn pretty in that white dress, literally like a priceless painting, man! Just so prettyyyyy. 🎨🤍😍",
-  "audio": ""
-},
-{
-  "id": 318,
-  "month": "2025-07",
-  "title": "July 27th — Serving Looks & Those Eyes 👀👑",
-  "img": "assets/photos/2025/07/2025-07-27-01.jpg",
-  "text": "Look at you just serving looks and tempting me with those eyes — prettiest princess! 🥹💗✨",
-  "audio": ""
-},
-{
-  "id": 319,
-  "month": "2025-07",
-  "title": "July 28th — ಸೀರೇಲಿ ಹುಡ್ಗಿರ ನೋಡಲೇಬಾರದು 🎶❤️‍🔥",
-  "img": "assets/photos/2025/07/2025-07-28.jpg",
-  "text": "ಸೀರೇಲಿ ಹುಡ್ಗಿರ ನೋಡಲೇಬಾರದು\nನಿಲ್ಲಲ್ಲ ಟೆಂಪ್ರೆಚರು\nಸ್ಕೂಲಲಿ ಹೇಳಿಕೊಡಬೋದಿತ್ತು\nಹೇಳಲಿಲ್ಲ ನಮ್ ಟೀಚರು\nನಂಗೆ ಆನ್ಸರ್ ಒಂದು ಬೇಕಿದೆ\nಸೀರೆ ಟ್ರಾನ್ಸ್ಪರೆಂಟ್ ಯಾಕಿದೆ\nಅದೆಷ್ಟೆ ಬೇಡ ಅಂದ್ರು ಕಣ್ಣು ಕದ್‌ ಕದ್ದು ನೋಡ್‌ ನೋಡ್ತದೆ\nಅದ್ಯಾಕೊ ಮನಸು ಮೊನ್ನೆಯಿಂದ ಮುದ್ ಮುದ್ದು ಮಾತಾಡ್ತದೆ 🔥😍",
-  "audio": ""
-}
+      "id": 300,
+      "month": "2025-07",
+      "title": "July 8th — Happy Birthday My Carrot Alwa! 🎂😭💗",
+      "img": "",
+      "video": "assets/photos/2025/07/2025-07-08-01.mp4",
+      "text": "Happppieeessttttttt Bday My Carrot Alwa 😭🫂🫶🏻💗 You are my happiness idiot 😭💗🫂 Hope you get all the happiness in the world 🥹🫶✨ From not knowing each other 3 years ago on this day to becoming the most important people of each other's lives 😭🫶🏻🥹🤌 We were destined to be together from the beginning 😝😚💗 Souju you are the most amazing, beautiful, and loveable woman I have ever seen 😭🥺🫶🏻🫂💫 Thankyouuuuu sooo much for being my backbone idiot 😭🥺💗🫂🫶 You are everything anyone could ever wish for 😍🥺 It's been 516 days since we got committed and to be honest it feels like just yesterday 😂😚 Promise me we will make it 36,524 days and more together 😭😭🥺🫂🫶🏻💗🤌🏻",
+      "audio": ""
+    },
+    {
+      "id": 301,
+      "month": "2025-07",
+      "title": "July 8th — My Manual For Life 📖💞",
+      "img": "assets/photos/2025/07/2025-07-08-02.jpeg",
+      "text": "Souju you literally are the BEST THING that ever happened to me in my life 😭🥺🫶🏻🫂💗🤌🏻✨💫 Without your msg and presence I can't even do anything Souj 🥺🫂 You are my manual for life 😝😚💗 Let us see the future together and celebrate 100 more birthdays of you 🥹🥰🫶🏻 with our mini versions 😝😂😚 Stay happy and I hope you find alllllll the SUCCESS in your life 🥺😭🫶🏻💗🫂😇",
+      "audio": ""
+    },
+    {
+      "id": 302,
+      "month": "2025-07",
+      "title": "July 8th — All Your Official Nicknames 🐻👑",
+      "img": "assets/photos/2025/07/2025-07-08-03.jpeg",
+      "text": "Souuujjjuuuuu 🥺😭🫶🏻💗 you are my Pookie Bear 🐻 Honey Bun Sugar Plum Carrot Alwa Cutie Pie 🥰 Pretty Little Baby 👶 Dumboo My Princess And Queen 👸🏻 Kandhaaaamaaa 😚 Tubelight 😝 Kothii Marii 😚🙉 Love of My Life 🫀 Darling 😘 Baby Doll 🥹 Beautiful Lady 😻",
+      "audio": ""
+    },
+    {
+      "id": 303,
+      "month": "2025-07",
+      "title": "July 8th — Nin Birthday Cakeuu 🍰✨",
+      "img": "assets/photos/2025/07/2025-07-08-04.jpeg",
+      "text": "Nin birthday cakeuu! I know it was kinda small, but that cake tasted pretty good and the way they decorated it was super cute too. 🎂💖",
+      "audio": ""
+    },
+    {
+      "id": 304,
+      "month": "2025-07",
+      "title": "July 8th — Feeding My Birthday Girl 🍰🥰",
+      "img": "assets/photos/2025/07/2025-07-08-05.jpeg",
+      "text": "Happy birthday, Soujuuu! Here is a cute image of me feeding you cake. I feel this picture is just so adorable. I love you so much! ❤️🫶",
+      "audio": ""
+    },
+    {
+      "id": 305,
+      "month": "2025-07",
+      "title": "July 8th — Birthday Squad Pic 📸🥳",
+      "img": "assets/photos/2025/07/2025-07-08-06.jpeg",
+      "text": "This day was wonderful! Here is a group pic of us. I really enjoyed every bit of it — even though we couldn't go alone, celebrating with the whole group was such a good way to mark your birthday. I love you. ❤️✨",
+      "audio": ""
+    },
+    {
+      "id": 306,
+      "month": "2025-07",
+      "title": "July 8th — Literal Princess in Purple 💜👑",
+      "img": "assets/photos/2025/07/2025-07-08-07.jpeg",
+      "text": "I was honestly scared and didn't know how this dress would look on you, but it absolutely matches you! You look extremely pretty in this purple dress — literally like a princess. 🥺💜",
+      "audio": ""
+    },
+    {
+      "id": 307,
+      "month": "2025-07",
+      "title": "July 8th — Proud Boyfriend Pick 😌✨",
+      "img": "assets/photos/2025/07/2025-07-08-08.jpeg",
+      "text": "This dress is so pretty on you; it looks perfect! You look pretty in literally everything, but I was extra proud of myself for picking this one for you. Extremely pretty! 😍💗",
+      "audio": ""
+    },
+    {
+      "id": 308,
+      "month": "2025-07",
+      "title": "July 8th — Crazy Faces Edition 🤪💖",
+      "img": "assets/photos/2025/07/2025-07-08-09.jpeg",
+      "text": "Lol, I just had to leave this here — you with your crazy faces are simply too adorable and cute! 😂❤️",
+      "audio": ""
+    },
+    {
+      "id": 309,
+      "month": "2025-07",
+      "title": "July 8th — Wishing I Was Sanju Right Here 🫶😭",
+      "img": "assets/photos/2025/07/2025-07-08-10.jpeg",
+      "text": "I wish I was in place of Sanju doing that hand heart! I love you. You look so pretty and cute at the exact same time in this dress. I adore you. 🫶💜",
+      "audio": ""
+    },
+    {
+      "id": 310,
+      "month": "2025-07",
+      "title": "July 13th — Our First Time at ISKCON 🙏✨",
+      "img": "assets/photos/2025/07/2025-07-13.jpeg",
+      "text": "We went to ISKCON for the first time! You looked so cute this day mann — straight-up gorgeous! 🪔😍",
+      "audio": ""
+    },
+    {
+      "id": 311,
+      "month": "2025-07",
+      "title": "July 15th — Devarayanadurga Hills Gang Outing ⛰️🚗",
+      "img": "assets/photos/2025/07/2025-07-15.jpeg",
+      "text": "Me, MB, and Kiran² — Devarayanadurga Hills ge hogidh dina! Loved the place, such a fun day outing. 🌿😎",
+      "audio": ""
+    },
+    {
+      "id": 312,
+      "month": "2025-07",
+      "title": "July 18th — Heart Stealer Alert 😜💘",
+      "img": "assets/photos/2025/07/2025-07-18.jpeg",
+      "text": "You with your cute funny faces, stealing my heart again and again without even trying. 🥰✨",
+      "audio": ""
+    },
+    {
+      "id": 313,
+      "month": "2025-07",
+      "title": "July 19th — Too Damn Hot to Handle 🔥😍",
+      "img": "",
+      "video": "assets/photos/2025/07/2025-07-19-01.mp4",
+      "text": "\"Snana madkond ready adhmele kalsidh pic\" — you just look so damn hot, girl! I freaking love youuu, I am literally addicted to youuuu. 🔥❤️‍🔥",
+      "audio": ""
+    },
+    {
+      "id": 314,
+      "month": "2025-07",
+      "title": "July 19th — Forced Shopping Trip 😂🛍️",
+      "img": "assets/photos/2025/07/2025-07-19.jpeg",
+      "text": "You went to buy pants completely against your will because Amma forced you — wearing a crop top and Crocs even though you didn't like either of them, lol! 😂💗",
+      "audio": ""
+    },
+    {
+      "id": 315,
+      "month": "2025-07",
+      "title": "July 20th — IKEA Cricketer of the Year 🏏😂",
+      "img": "assets/photos/2025/07/2025-07-20.jpeg",
+      "text": "You with your cricketing pose in IKEA! \"But still bat na gadhe thara edkondidiya, lol!\" 😂🏏",
+      "audio": ""
+    },
+    {
+      "id": 316,
+      "month": "2025-07",
+      "title": "July 26th — Gandhi Bazaar Beauty 😍✨",
+      "img": "assets/photos/2025/07/2025-07-26.jpeg",
+      "text": "You went to Gandhi Bazaar with Sanju to buy some guide for her while Appa and Amma had gone on a ride. Seriously, how can you look so hot even in a normal t-shirt? God-damn beauty you are! 🔥💖",
+      "audio": ""
+    },
+    {
+      "id": 317,
+      "month": "2025-07",
+      "title": "July 27th — Isobel Coffee House Brunch Date ☕🤍",
+      "img": "assets/photos/2025/07/2025-07-27.jpeg",
+      "text": "Isobel Coffee House, Jayanagar — your and Sanju's brunch date since you couldn't go for your bday! You look so damn pretty in that white dress, literally like a priceless painting, man! Just so prettyyyyy. 🎨🤍😍",
+      "audio": ""
+    },
+    {
+      "id": 318,
+      "month": "2025-07",
+      "title": "July 27th — Serving Looks & Those Eyes 👀👑",
+      "img": "assets/photos/2025/07/2025-07-27-01.jpeg",
+      "text": "Look at you just serving looks and tempting me with those eyes — prettiest princess! 🥹💗✨",
+      "audio": ""
+    },
+    {
+      "id": 319,
+      "month": "2025-07",
+      "title": "July 28th — ಸೀರೇಲಿ ಹುಡ್ಗಿರ ನೋಡಲೇಬಾರದು 🎶❤️‍🔥",
+      "img": "assets/photos/2025/07/2025-07-28.jpeg",
+      "text": "ಸೀರೇಲಿ ಹುಡ್ಗಿರ ನೋಡಲೇಬಾರದು\nನಿಲ್ಲಲ್ಲ ಟೆಂಪ್ರೆಚರು\nಸ್ಕೂಲಲಿ ಹೇಳಿಕೊಡಬೋದಿತ್ತು\nಹೇಳಲಿಲ್ಲ ನಮ್ ಟೀಚರು\nನಂಗೆ ಆನ್ಸರ್ ಒಂದು ಬೇಕಿದೆ\nಸೀರೆ ಟ್ರಾನ್ಸ್ಪರೆಂಟ್ ಯಾಕಿದೆ\nಅದೆಷ್ಟೆ ಬೇಡ ಅಂದ್ರು ಕಣ್ಣು ಕದ್‌ ಕದ್ದು ನೋಡ್‌ ನೋಡ್ತದೆ\nಅದ್ಯಾಕೊ ಮನಸು ಮೊನ್ನೆಯಿಂದ ಮುದ್ ಮುದ್ದು ಮಾತಾಡ್ತದೆ 🔥😍",
+      "audio": ""
+    }
   ],
   "voice": [],
   "reasons": [
@@ -4039,7 +3867,6 @@
         const daysCount = getDaysTogether();
         const now = new Date();
         const todayMM = pad(now.getMonth() + 1);
-        const todayDD = pad(now.getDate());
         const otd = S.memories.find(m => m.month.endsWith('-' + todayMM) && getDay(m) === now.getDate());
 
         return [
@@ -4078,7 +3905,6 @@
         const now = new Date();
         const monthsWithMem = [...new Set(S.memories.map(m => m.month))].sort();
 
-        // 1. Month Grid Overview
         if (!sel) {
           const allYears = [...new Set([
             ...Array.from({ length: now.getFullYear() - (S.startYear || 2022) + 1 }, (_, i) => (S.startYear || 2022) + i),
@@ -4087,7 +3913,6 @@
 
           const out = [back(ev => go('menu', ev)), h('h2', 0, 'Our Memories')];
 
-          // Expanding Search Icon -> Pill Bar + Surprise Me
           const srchInput = h('input', {
             type: 'search',
             placeholder: 'Search date (e.g. Feb 7) or memory (e.g. saree, pondi)...',
@@ -4159,7 +3984,6 @@
 
           out.push(h('div', { class: 'srch-row' }, srchWrap, surpriseBtn));
 
-          // Filter Chips
           const chipDefs = [['all', 'All'], ['photos', 'Photos'], ['videos', 'Videos'], ['favs', `Favourites (${favs.size})`]];
           out.push(h('div', { class: 'chips' }, chipDefs.map(([k, lbl]) =>
             h('button', {
@@ -4214,7 +4038,6 @@
         const prevMonth = mIdx > 0 ? monthsWithMem[mIdx - 1] : null;
         const nextMonth = mIdx >= 0 && mIdx < monthsWithMem.length - 1 ? monthsWithMem[mIdx + 1] : null;
 
-        // 2. 7-Column Calendar View for Selected Month
         if (!selDay) {
           const daysInMonth = new Date(y, m, 0).getDate();
           const firstWeekday = new Date(y, m - 1, 1).getDay();
@@ -4260,7 +4083,6 @@
           ];
         }
 
-        // 3. Selected Day's Memories View
         const dayItems = list.filter(e => getDay(e) === selDay);
         const daysWithMem = [...new Set(list.map(getDay))].sort((a, b) => a - b);
         const dIdx = daysWithMem.indexOf(selDay);
@@ -4302,7 +4124,6 @@
           );
         };
 
-        // 3a. Album / Category Grid for multi-category days (plus any uncategorized items above)
         if (hasCats && !selCat) {
           const uncat = dayItems.filter(e => !e.category);
           const cats = [];
@@ -4426,7 +4247,6 @@
       toast('Saved! Replace your old index.html');
     }
 
-    // Masked Scroll Edge listener
     function updateScrollMask() {
       const mask = $('#scroll-mask');
       if (!mask) return;
@@ -4437,7 +4257,6 @@
     addEventListener('scroll', updateScrollMask, { passive: true });
     addEventListener('resize', updateScrollMask, { passive: true });
 
-    // Rubber-Band Overscroll Physics (Mobile Touch + Desktop Wheel)
     (function initRubberBand() {
       const wrap = $('#rb-wrap');
       let pull = 0, touchStartY = 0, active = false, wheelTimer = null;
